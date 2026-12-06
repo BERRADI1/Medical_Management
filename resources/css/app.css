@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cursor pointer pour Next et Previous */
+button,
+a {
+    cursor: pointer;
+}

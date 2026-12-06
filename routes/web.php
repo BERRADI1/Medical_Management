@@ -1,0 +1,50 @@
+
+<?php
+
+use App\Http\Controllers\MedicalRecordController;
+use App\Http\Controllers\MedicalStatisticsController;
+use App\Http\Controllers\NurseSetupController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return redirect()->route('login');
+});
+
+// Dashboard
+Route::middleware('auth')->get('/dashboard', function () {
+    $user = auth()->user();
+
+    if ($user->is_nurse) {
+        return redirect()->route('medical-records.index');
+    }
+
+    abort(403, 'Accès interdit.');
+})->name('dashboard');
+
+// Nurse routes
+Route::middleware(['auth', 'nurse'])->group(function () {
+
+    Route::get(
+        '/medical-records/{medicalRecord}/print',
+        [MedicalRecordController::class, 'print']
+    )->name('medical-records.print');
+
+    Route::resource(
+        'medical-records',
+        MedicalRecordController::class
+    )->parameters([
+        'medical-records' => 'medicalRecord',
+    ]);
+    Route::get('/medical-statistics', [MedicalStatisticsController::class, 'index'])
+        ->name('medical-statistics.index');
+
+});
+
+// Nurse setup
+Route::get('/nurse/setup/{token}', [NurseSetupController::class, 'create'])
+    ->name('nurse.setup.create');
+
+Route::post('/nurse/setup/{token}', [NurseSetupController::class, 'store'])
+    ->name('nurse.setup.store');
+
+require __DIR__.'/auth.php';
