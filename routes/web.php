@@ -14,15 +14,23 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// Dashboard
-Route::middleware('auth')->get('/dashboard', function () {
-    $user = auth()->user();
+/ Dashboard
+Route::middleware('auth')->get('/dashboard', function (Request $request) {
 
-    if ($user->is_nurse) {
+    $user = $request->user();
+
+    if ($user && $user->is_nurse) {
         return redirect()->route('medical-records.index');
     }
 
-    abort(403, 'Accès interdit.');
+    // Déconnexion automatique des comptes non autorisés
+    Auth::guard('web')->logout();
+
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect()->route('login');
+
 })->name('dashboard');
 
 // Nurse routes
