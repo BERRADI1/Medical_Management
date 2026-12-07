@@ -3,13 +3,12 @@
 use App\Http\Controllers\MedicalRecordController;
 use App\Http\Controllers\MedicalStatisticsController;
 use App\Http\Controllers\NurseSetupController;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\User;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    if (!User::where('is_nurse', true)->exists()) {
+    if (!\App\Models\User::where('is_nurse', true)->exists()) {
         return redirect()->route('register');
     }
 
@@ -25,7 +24,6 @@ Route::middleware('auth')->get('/dashboard', function (Request $request) {
         return redirect()->route('medical-records.index');
     }
 
-    // Déconnexion automatique des comptes non autorisés
     Auth::guard('web')->logout();
 
     $request->session()->invalidate();
@@ -52,7 +50,6 @@ Route::middleware(['auth', 'nurse'])->group(function () {
 
     Route::get('/medical-statistics', [MedicalStatisticsController::class, 'index'])
         ->name('medical-statistics.index');
-
 });
 
 // Nurse setup
