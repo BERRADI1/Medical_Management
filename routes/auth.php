@@ -10,14 +10,26 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
+use App\Models\User;
 
 Route::middleware('guest')->group(function () {
-    // Register - première infirmière uniquement
-    Route::get('register', [RegisteredUserController::class, 'create'])
-        ->name('register');
 
-    Route::post('register', [RegisteredUserController::class, 'store'])
-        ->name('register.store');
+    // Première infirmière uniquement
+    Route::get('register', function () {
+        if (User::where('is_nurse', true)->exists()) {
+            return redirect()->route('login');
+        }
+
+        return app(RegisteredUserController::class)->create();
+    })->name('register');
+
+    Route::post('register', function (\Illuminate\Http\Request $request) {
+        if (User::where('is_nurse', true)->exists()) {
+            abort(403, 'L’inscription est fermée.');
+        }
+
+        return app(RegisteredUserController::class)->store($request);
+    })->name('register.store');
 
     // Login
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
@@ -41,7 +53,6 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
 
-    // Email Verification
     Route::get('verify-email', EmailVerificationPromptController::class)
         ->name('verification.notice');
 
@@ -53,17 +64,14 @@ Route::middleware('auth')->group(function () {
         ->middleware('throttle:6,1')
         ->name('verification.send');
 
-    // Confirm Password
     Route::get('confirm-password', [ConfirmablePasswordController::class, 'show'])
         ->name('password.confirm');
 
     Route::post('confirm-password', [ConfirmablePasswordController::class, 'store']);
 
-    // Update Password
     Route::put('password', [PasswordController::class, 'update'])
         ->name('password.update');
 
-    // Logout
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');
 });
