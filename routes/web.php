@@ -7,6 +7,10 @@ use App\Http\Controllers\NurseSetupController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
+    if (!\App\Models\User::where('is_nurse', true)->exists()) {
+        return redirect()->route('register');
+    }
+
     return redirect()->route('login');
 });
 
