@@ -1,20 +1,22 @@
-
 <?php
 
 use App\Http\Controllers\MedicalRecordController;
 use App\Http\Controllers\MedicalStatisticsController;
 use App\Http\Controllers\NurseSetupController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 Route::get('/', function () {
-    if (!\App\Models\User::where('is_nurse', true)->exists()) {
+    if (!User::where('is_nurse', true)->exists()) {
         return redirect()->route('register');
     }
 
     return redirect()->route('login');
 });
 
-/ Dashboard
+// Dashboard
 Route::middleware('auth')->get('/dashboard', function (Request $request) {
 
     $user = $request->user();
@@ -47,6 +49,7 @@ Route::middleware(['auth', 'nurse'])->group(function () {
     )->parameters([
         'medical-records' => 'medicalRecord',
     ]);
+
     Route::get('/medical-statistics', [MedicalStatisticsController::class, 'index'])
         ->name('medical-statistics.index');
 
