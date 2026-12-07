@@ -21,31 +21,40 @@ class RegisteredUserController extends Controller
      */
     public function create(): Response
     {
+        if (User::where('is_nurse', true)->exists()) {
+            abort(403, 'Le compte infirmière existe déjà. Inscription fermée.');
+        }
+
         return Inertia::render('Auth/Register');
     }
 
     /**
      * Handle an incoming registration request.
-     *
-     * @throws ValidationException
      */
     public function store(Request $request): RedirectResponse
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|lowercase|email|max:255|unique:'.User::class,
+        if (User::where('is_nurse', true)->exists()) {
+            abort(403, 'L’inscription est fermée.');
+        }
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
         $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
+            'is_nurse' => true,
         ]);
 
         event(new Registered($user));
 
         Auth::login($user);
+
+        $request->session()->regenerate();
 
         return redirect(route('dashboard', absolute: false));
     }
