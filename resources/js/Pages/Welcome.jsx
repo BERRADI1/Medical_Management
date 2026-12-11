@@ -6,7 +6,15 @@ export default function Welcome({ hasNurse }) {
 
     return (
         <>
-            <Head title="Gestion des Dossiers Médicaux - Banque Populaire" />
+           
+<Head title="Gestion des Dossiers Médicaux | Banque Populaire">
+    <meta
+        head-key="description"
+        name="description"
+        content="Découvrez une plateforme de gestion et de suivi des dossiers médicaux des collaborateurs : consultations, suivi médical et statistiques."
+    />
+</Head>
+
 
             <div className="min-h-screen bg-white text-slate-800">
 
