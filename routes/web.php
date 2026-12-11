@@ -6,13 +6,20 @@ use App\Http\Controllers\NurseSetupController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
+// Page d'accueil publique
 Route::get('/', function () {
-    if (!\App\Models\User::where('is_nurse', true)->exists()) {
-        return redirect()->route('register');
+
+    if (Auth::check() && Auth::user()->is_nurse) {
+        return redirect()->route('medical-records.index');
     }
 
-    return redirect()->route('login');
+    $hasNurse = \App\Models\User::where('is_nurse', true)->exists();
+
+    return Inertia::render('Welcome', [
+        'hasNurse' => $hasNurse,
+    ]);
 });
 
 // Dashboard
