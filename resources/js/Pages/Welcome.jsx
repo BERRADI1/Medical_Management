@@ -1,4 +1,3 @@
-
 import { Head, Link } from '@inertiajs/react';
 
 export default function Welcome({ hasNurse }) {
@@ -13,6 +12,16 @@ export default function Welcome({ hasNurse }) {
         name="description"
         content="Découvrez une plateforme de gestion et de suivi des dossiers médicaux des collaborateurs : consultations, suivi médical et statistiques."
     />
+
+    <script type="application/ld+json">
+        {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Gestion des Dossiers Médicaux – Banque Populaire",
+            "alternateName": "Gestion Médicale",
+            "url": "https://medical-management.ethiodeploy.app/"
+        })}
+    </script>
 </Head>
 
 
