@@ -26,19 +26,27 @@ export default function Register() {
         });
     };
 
+    const inputStyle =
+        "mt-1 block w-full rounded-lg border border-gray-300 bg-white text-gray-900 placeholder-gray-400 shadow-sm focus:border-orange-500 focus:ring-orange-500";
+
     return (
         <GuestLayout>
             <Head title="Créer le compte infirmière" />
 
-            <form onSubmit={submit}>
+            <form onSubmit={submit} className="space-y-4">
+
                 <div>
-                    <InputLabel htmlFor="name" value="Nom complet" />
+                    <InputLabel
+                        htmlFor="name"
+                        value="Nom complet"
+                        className="font-semibold text-gray-900"
+                    />
 
                     <TextInput
                         id="name"
                         name="name"
                         value={data.name}
-                        className="mt-1 block w-full"
+                        className={inputStyle}
                         autoComplete="name"
                         isFocused={true}
                         onChange={(e) => setData("name", e.target.value)}
@@ -48,15 +56,19 @@ export default function Register() {
                     <InputError message={errors.name} className="mt-2" />
                 </div>
 
-                <div className="mt-4">
-                    <InputLabel htmlFor="email" value="Adresse e-mail" />
+                <div>
+                    <InputLabel
+                        htmlFor="email"
+                        value="Adresse e-mail"
+                        className="font-semibold text-gray-900"
+                    />
 
                     <TextInput
                         id="email"
                         type="email"
                         name="email"
                         value={data.email}
-                        className="mt-1 block w-full"
+                        className={inputStyle}
                         autoComplete="username"
                         onChange={(e) => setData("email", e.target.value)}
                         required
@@ -65,8 +77,12 @@ export default function Register() {
                     <InputError message={errors.email} className="mt-2" />
                 </div>
 
-                <div className="mt-4">
-                    <InputLabel htmlFor="password" value="Mot de passe" />
+                <div>
+                    <InputLabel
+                        htmlFor="password"
+                        value="Mot de passe"
+                        className="font-semibold text-gray-900"
+                    />
 
                     <div className="relative">
                         <TextInput
@@ -74,23 +90,17 @@ export default function Register() {
                             type={showPassword ? "text" : "password"}
                             name="password"
                             value={data.password}
-                            className="mt-1 block w-full pe-12"
+                            className={`${inputStyle} pe-12`}
                             autoComplete="new-password"
-                            onChange={(e) =>
-                                setData("password", e.target.value)
-                            }
+                            onChange={(e) => setData("password", e.target.value)}
                             required
                         />
 
                         <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-800 dark:text-gray-300"
-                            aria-label={
-                                showPassword
-                                    ? "Masquer le mot de passe"
-                                    : "Afficher le mot de passe"
-                            }
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600 hover:text-orange-600"
+                            aria-label={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
                         >
                             {showPassword ? "🙈" : "👁️"}
                         </button>
@@ -99,10 +109,11 @@ export default function Register() {
                     <InputError message={errors.password} className="mt-2" />
                 </div>
 
-                <div className="mt-4">
+                <div>
                     <InputLabel
                         htmlFor="password_confirmation"
                         value="Confirmer le mot de passe"
+                        className="font-semibold text-gray-900"
                     />
 
                     <div className="relative">
@@ -111,7 +122,7 @@ export default function Register() {
                             type={showConfirmation ? "text" : "password"}
                             name="password_confirmation"
                             value={data.password_confirmation}
-                            className="mt-1 block w-full pe-12"
+                            className={`${inputStyle} pe-12`}
                             autoComplete="new-password"
                             onChange={(e) =>
                                 setData("password_confirmation", e.target.value)
@@ -121,15 +132,9 @@ export default function Register() {
 
                         <button
                             type="button"
-                            onClick={() =>
-                                setShowConfirmation(!showConfirmation)
-                            }
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-800 dark:text-gray-300"
-                            aria-label={
-                                showConfirmation
-                                    ? "Masquer la confirmation"
-                                    : "Afficher la confirmation"
-                            }
+                            onClick={() => setShowConfirmation(!showConfirmation)}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600 hover:text-orange-600"
+                            aria-label={showConfirmation ? "Masquer la confirmation" : "Afficher la confirmation"}
                         >
                             {showConfirmation ? "🙈" : "👁️"}
                         </button>
@@ -141,8 +146,11 @@ export default function Register() {
                     />
                 </div>
 
-                <div className="mt-4 flex items-center justify-end">
-                    <PrimaryButton className="ms-4" disabled={processing}>
+                <div className="flex items-center justify-end pt-2">
+                    <PrimaryButton
+                        className="ms-4"
+                        disabled={processing}
+                    >
                         {processing ? "Création..." : "Créer mon compte"}
                     </PrimaryButton>
                 </div>
